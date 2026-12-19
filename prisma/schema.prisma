@@ -1,0 +1,256 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// -------------------------------------------------------------
+// USER & AUTH (Auth.js / NextAuth v5 Ready)
+// -------------------------------------------------------------
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id            String     @id @default(cuid())
+  name          String?
+  email         String?    @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?
+  role          Role       @default(USER)
+  phone         String?
+  accounts      Account[]
+  sessions      Session[]
+  orders        Order[]
+  wishlist      Wishlist[]
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  @@map("users")
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@map("accounts")
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sessions")
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+  @@map("verification_tokens")
+}
+
+// -------------------------------------------------------------
+// CATALOG & PRODUCTS
+// -------------------------------------------------------------
+
+model Category {
+  id        String    @id @default(cuid())
+  slug      String    @unique
+  name      String
+  subtitle  String?
+  bannerImg String?
+  products  Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@map("categories")
+}
+
+model Product {
+  id              String      @id
+  slug            String      @unique
+  title           String
+  categorySlug    String
+  categoryName    String
+  category        Category    @relation(fields: [categorySlug], references: [slug], onDelete: Restrict)
+  price           Float
+  originalPrice   Float?
+  images          String[]
+  sizes           String[]
+  colors          String[]
+  badge           String?
+  shortDesc       String      @db.Text
+  description     String      @db.Text
+  packageIncludes String[]
+  craftsmanship   String[]
+  materials       String[]
+  rating          Float       @default(5.0)
+  reviewsCount    Int         @default(0)
+  isFeatured      Boolean     @default(false)
+  inStock         Boolean     @default(true)
+  orderItems      OrderItem[]
+  wishlistItems   Wishlist[]
+  reels           Reel[]
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([categorySlug])
+  @@index([isFeatured])
+  @@index([createdAt])
+  @@index([price])
+  @@index([originalPrice])
+  @@map("products")
+}
+
+// -------------------------------------------------------------
+// ORDERS & WHATSAPP LEADS
+// -------------------------------------------------------------
+
+enum OrderStatus {
+  PENDING_WHATSAPP
+  CONTACTED
+  MEASUREMENTS_RECEIVED
+  IN_STITCHING
+  DISPATCHED
+  DELIVERED
+  CANCELLED
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  orderNumber   String      @unique
+  userId        String?
+  user          User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  customerName  String
+  customerEmail String?
+  customerPhone String
+  address       String?     @db.Text
+  city          String?
+  state         String?
+  postalCode    String?
+  totalAmount   Float
+  status        OrderStatus @default(PENDING_WHATSAPP)
+  notes         String?     @db.Text
+  items         OrderItem[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([customerPhone])
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  title     String
+  size      String?
+  color     String?
+  price     Float
+  quantity  Int      @default(1)
+  image     String?
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+  @@map("order_items")
+}
+
+// -------------------------------------------------------------
+// WISHLIST
+// -------------------------------------------------------------
+
+model Wishlist {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+  @@map("wishlists")
+}
+
+// -------------------------------------------------------------
+// INSTAGRAM & ATELIER REELS
+// -------------------------------------------------------------
+
+model Reel {
+  id           String    @id @default(cuid())
+  title        String
+  reelUrl      String    // Instagram reel link e.g. https://www.instagram.com/reel/...
+  videoUrl     String?   // Direct MP4 / CDN video
+  thumbnailUrl String    // Poster/Cover image for 9:16 vertical card
+  caption      String?   @db.Text
+  productId    String?
+  product      Product?  @relation(fields: [productId], references: [id], onDelete: SetNull)
+  isActive     Boolean   @default(true)
+  orderIndex   Int       @default(0)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([isActive])
+  @@index([orderIndex])
+  @@index([productId])
+  @@map("reels")
+}
+
+// -------------------------------------------------------------
+// SITE SETTINGS & POPUP BANNER
+// -------------------------------------------------------------
+
+model SiteSetting {
+  id            String   @id @default("default")
+  popupImage    String   @default("/images/item/banner-newleter.jpg")
+  popupTitle    String   @default("Don't miss out")
+  popupSubtitle String   @default("Be the first one to get the new product at early bird prices.")
+  popupActive   Boolean  @default(true)
+  heroConfig    Json?
+  updatedAt     DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+// -------------------------------------------------------------
+// VIP LEADS (Captured via Popup)
+// -------------------------------------------------------------
+
+model VipLead {
+  id        String   @id @default(cuid())
+  phone     String
+  source    String   @default("homepage_popup")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("vip_leads")
+}
+

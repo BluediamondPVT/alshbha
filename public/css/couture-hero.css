@@ -1,0 +1,781 @@
+        .couture-scrolly-container {
+            position: relative;
+            height: 520vh;
+            background-color: #FAF8F5;
+            color: #1A1918;
+            overflow: visible;
+        }
+
+        .couture-sticky-stage {
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            z-index: 20;
+            background-color: #FAF8F5;
+            background-image:
+                linear-gradient(to right, rgba(253, 251, 248, 0.96) 0%, rgba(253, 251, 248, 0.90) 46%, rgba(253, 251, 248, 0.74) 100%),
+                url('/images/slider/couture-hero-bg.jpg');
+            background-size: cover;
+            background-position: center center;
+            border-bottom: 1px solid rgba(181, 132, 40, 0.18);
+        }
+
+        .couture-stage-bg {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .couture-glow-orb {
+            position: absolute;
+            top: 15%;
+            right: 18%;
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, rgba(212, 175, 55, 0.06) 50%, transparent 75%);
+            filter: blur(50px);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .couture-stage-container {
+            position: relative;
+            z-index: 5;
+            height: calc(100vh - 40px);
+            display: flex;
+            align-items: center;
+            padding-top: 75px;
+        }
+
+        .couture-content-wrapper {
+            padding-right: 20px;
+            transition: filter 0.35s ease-out, opacity 0.35s ease-out, transform 0.35s ease-out;
+            will-change: filter, opacity, transform;
+        }
+
+        /* Classic Haute Couture Left Editorial Styles */
+        .couture-classic-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .couture-classic-eyebrow .eyebrow-mark {
+            color: #9C7224;
+            font-size: 8px;
+            line-height: 1;
+        }
+
+        .couture-classic-eyebrow .eyebrow-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 11.5px;
+            letter-spacing: 3.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #171513;
+        }
+
+        .couture-classic-eyebrow .eyebrow-line {
+            width: 42px;
+            height: 1.5px;
+            background: #9C7224;
+            opacity: 0.85;
+        }
+
+        .couture-classic-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 42px;
+            line-height: 1.15;
+            font-weight: 600;
+            color: #111111;
+            margin-bottom: 16px;
+            letter-spacing: -0.4px;
+        }
+
+        @media (min-width: 992px) {
+            .couture-classic-title {
+                font-size: 50px;
+            }
+        }
+
+        .couture-title-italic {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-weight: 500;
+            color: #9C7224;
+            display: inline-block;
+        }
+
+        .couture-classic-sep {
+            width: 48px;
+            height: 2px;
+            background: #9C7224;
+            margin-bottom: 18px;
+            opacity: 0.9;
+        }
+
+        .couture-classic-desc {
+            font-size: 15px;
+            line-height: 1.75;
+            color: #181614;
+            margin-bottom: 26px;
+            max-width: 470px;
+            font-weight: 500;
+            letter-spacing: 0.15px;
+        }
+
+        /* Classic Atelier Spec (Replaces SaaS card) */
+        .couture-classic-spec {
+            position: relative;
+            padding: 16px 18px 16px 20px;
+            margin-bottom: 28px;
+            border-left: 3.5px solid #9C7224;
+            border-top: 1px solid rgba(156, 114, 36, 0.28);
+            border-bottom: 1px solid rgba(156, 114, 36, 0.28);
+            border-right: 1px solid rgba(156, 114, 36, 0.18);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            border-radius: 4px;
+            box-shadow: 0 8px 24px rgba(21, 20, 19, 0.06);
+            transition: all 0.35s ease;
+        }
+
+        .spec-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            padding-right: 15px;
+        }
+
+        .spec-label {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #8C6218;
+            text-transform: uppercase;
+        }
+
+        .spec-step {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 13.5px;
+            font-style: italic;
+            font-weight: 700;
+            color: #111111;
+            letter-spacing: 1px;
+        }
+
+        .spec-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 18.5px;
+            font-weight: 700;
+            color: #111111;
+            margin-bottom: 6px;
+            letter-spacing: 0.2px;
+        }
+
+        .spec-desc {
+            font-size: 13.5px;
+            line-height: 1.6;
+            color: #1E1C19;
+            margin: 0;
+            max-width: 440px;
+            font-weight: 500;
+        }
+
+        /* Classic Luxury Action Buttons */
+        .couture-classic-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .btn-classic-noir {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 28px;
+            background: #171513;
+            color: #F8F5F0 !important;
+            font-size: 11.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-radius: 0px;
+            border: 1px solid #171513;
+            transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 4px 16px rgba(23, 21, 19, 0.10);
+        }
+
+        .btn-classic-noir:hover {
+            background: #9C7224;
+            border-color: #9C7224;
+            color: #FFFFFF !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(156, 114, 36, 0.25);
+        }
+
+        .btn-classic-hollow {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 26px;
+            background: transparent;
+            color: #171513 !important;
+            font-size: 11.5px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            border-radius: 0px;
+            border: 1px solid rgba(23, 21, 19, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn-classic-hollow:hover {
+            border-color: #9C7224;
+            color: #9C7224 !important;
+            background: rgba(156, 114, 36, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Classic Minimal Scroll Prompt (Replaces Tech Mouse Icon) */
+        .couture-classic-scroll {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .scroll-stem {
+            position: relative;
+            width: 1px;
+            height: 32px;
+            background: rgba(156, 114, 36, 0.25);
+            overflow: hidden;
+            display: inline-block;
+        }
+
+        .scroll-stem-bar {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 40%;
+            background: #9C7224;
+            animation: coutureStemFlow 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+        }
+
+        @keyframes coutureStemFlow {
+            0% {
+                transform: translateY(-100%);
+            }
+
+            100% {
+                transform: translateY(250%);
+            }
+        }
+
+        .scroll-prompt-text {
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #7E776E;
+            font-weight: 600;
+        }
+
+        /* Organic Floating Coat Stage - NO BOUNDARY BOX */
+        .couture-coat-stage {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+            max-height: 720px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .couture-coat-mover {
+            position: relative;
+            width: auto;
+            height: 100%;
+            max-height: 700px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+            pointer-events: auto;
+        }
+
+        .couture-zoom-target {
+            max-height: 100%;
+            width: auto;
+            object-fit: contain;
+            display: block;
+            filter: drop-shadow(0 20px 45px rgba(15, 12, 10, 0.32));
+            transform-origin: 50% 50%;
+            transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+            user-select: none;
+            -webkit-user-drag: none;
+        }
+
+        /* Floating Atelier Spec Plaque when zooming */
+        .couture-floating-focus {
+            position: absolute;
+            top: 92px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-15px);
+            background: rgba(254, 252, 249, 0.96);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(156, 114, 36, 0.35);
+            border-radius: 0px;
+            padding: 8px 24px;
+            box-shadow: 0 10px 30px rgba(23, 21, 19, 0.08);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 25;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .couture-floating-focus.active {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .focus-sparkle {
+            color: #B58428;
+            font-size: 14px;
+        }
+
+        .focus-tag {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            color: #B58428;
+            text-transform: uppercase;
+        }
+
+        .focus-sep {
+            color: rgba(21, 20, 19, 0.25);
+            font-size: 10px;
+        }
+
+        .focus-desc {
+            font-size: 12px;
+            font-weight: 600;
+            color: #151413;
+            letter-spacing: 0.5px;
+        }
+
+        /* Hotspots */
+        .couture-hotspot {
+            position: absolute;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(0.65);
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .couture-hotspot.active {
+            opacity: 1;
+            pointer-events: auto;
+            transform: scale(1);
+        }
+
+        .hotspot-shoulder {
+            top: 18%;
+            left: 74%;
+        }
+
+        .hotspot-sleeve {
+            top: 80%;
+            left: 88%;
+        }
+
+        .hotspot-pulse {
+            position: relative;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .pulse-core {
+            width: 12px;
+            height: 12px;
+            background: #B58428;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #B58428;
+            border: 2px solid #FFFFFF;
+        }
+
+        .pulse-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid #B58428;
+            animation: hotspotPulse 1.8s infinite;
+        }
+
+        @keyframes hotspotPulse {
+            0% {
+                transform: scale(0.6);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1.9);
+                opacity: 0;
+            }
+        }
+
+        .hotspot-tooltip {
+            position: absolute;
+            left: 36px;
+            top: -10px;
+            width: 220px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(181, 132, 40, 0.35);
+            border-radius: 8px;
+            padding: 10px 14px;
+            box-shadow: 0 14px 32px rgba(21, 20, 19, 0.14);
+            pointer-events: none;
+        }
+
+        .tooltip-badge {
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #B58428;
+            margin-bottom: 2px;
+        }
+
+        .hotspot-tooltip h5 {
+            font-size: 12px;
+            font-weight: 700;
+            color: #151413;
+            margin-bottom: 3px;
+        }
+
+        .hotspot-tooltip p {
+            font-size: 11px;
+            line-height: 1.4;
+            color: #54504A;
+            margin: 0;
+            font-weight: 450;
+        }
+
+        /* Stepper Bottom Bar (Light Theme) */
+        .couture-stepper-bar {
+            position: absolute;
+            bottom: 18px;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .stepper-dots {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .stepper-btn {
+            background: none;
+            border: 1px solid transparent;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            opacity: 0.55;
+        }
+
+        .stepper-btn.active {
+            opacity: 1;
+            background: rgba(181, 132, 40, 0.12);
+            border: 1px solid rgba(181, 132, 40, 0.35);
+        }
+
+        .dot-num {
+            font-size: 11px;
+            font-weight: 800;
+            color: #B58428;
+        }
+
+        .dot-text {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            color: #151413;
+            text-transform: uppercase;
+        }
+
+        .stepper-line {
+            width: 24px;
+            height: 1px;
+            background: rgba(21, 20, 19, 0.15);
+        }
+
+        .stepper-progress-track {
+            width: 140px;
+            height: 4px;
+            background: rgba(21, 20, 19, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .stepper-progress-indicator {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #DFC287, #B58428);
+            transition: width 0.15s ease-out;
+        }
+
+        @media (max-width: 991px) {
+            .couture-scrolly-container {
+                height: 480vh;
+            }
+
+            .couture-sticky-stage {
+                position: sticky;
+                top: 0;
+                height: 100vh;
+                height: 100dvh;
+                width: 100%;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 0;
+            }
+
+            .couture-stage-container {
+                height: 100%;
+                padding-top: 64px;
+                padding-bottom: 50px;
+                display: flex;
+                flex-direction: column;
+                justify-content: flex-start;
+                position: relative;
+            }
+
+            .couture-stage-container .row {
+                height: 100%;
+                position: relative;
+            }
+
+            .couture-content-col {
+                position: relative;
+                z-index: 6;
+                padding: 0 16px;
+            }
+
+            .couture-content-wrapper {
+                padding-right: 0;
+            }
+
+            .couture-classic-eyebrow {
+                margin-bottom: 8px;
+            }
+
+            .couture-classic-eyebrow .eyebrow-text {
+                font-size: 10.5px;
+                letter-spacing: 2.5px;
+                font-weight: 700;
+                color: #111111;
+            }
+
+            .couture-classic-title {
+                font-size: 26px;
+                line-height: 1.18;
+                margin-bottom: 8px;
+                color: #111111;
+            }
+
+            .couture-classic-sep {
+                margin-bottom: 8px;
+                height: 2px;
+            }
+
+            .couture-classic-desc {
+                font-size: 12.5px;
+                line-height: 1.55;
+                margin-bottom: 12px;
+                max-width: 100%;
+                color: #151412;
+                font-weight: 500;
+            }
+
+            .couture-classic-spec {
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(16px);
+                border: 1px solid rgba(156, 114, 36, 0.35);
+                border-left: 3.5px solid #9C7224;
+                border-radius: 6px;
+                padding: 10px 14px;
+                margin-bottom: 12px;
+                box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+            }
+
+            .couture-classic-spec .spec-label {
+                color: #8C6218;
+                font-weight: 800;
+                font-size: 10px;
+                letter-spacing: 1.5px;
+            }
+
+            .couture-classic-spec .spec-step {
+                color: #111111;
+                font-weight: 700;
+                font-size: 12.5px;
+            }
+
+            .couture-classic-spec .spec-title {
+                font-size: 16px;
+                font-weight: 700;
+                color: #111111;
+                margin-bottom: 3px;
+            }
+
+            .couture-classic-spec .spec-desc {
+                font-size: 12px;
+                line-height: 1.45;
+                color: #22201E;
+                font-weight: 500;
+            }
+
+            .couture-classic-actions {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 12px;
+                width: 100%;
+            }
+
+            .btn-classic-noir {
+                flex: 1.15;
+                padding: 10px 8px;
+                font-size: 10px;
+                letter-spacing: 0.8px;
+                justify-content: center;
+                white-space: nowrap;
+            }
+
+            .btn-classic-hollow {
+                flex: 0.85;
+                padding: 10px 6px;
+                font-size: 10px;
+                letter-spacing: 0.8px;
+                justify-content: center;
+                white-space: nowrap;
+                background: rgba(255, 255, 255, 0.92);
+                border: 1px solid #111111;
+                color: #111111 !important;
+                font-weight: 600;
+            }
+
+            .couture-classic-scroll {
+                display: none;
+            }
+
+            /* On mobile, coat viewport is centered and covers the screen behind/below text */
+            .couture-viewport-col {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                pointer-events: none;
+                z-index: 3;
+            }
+
+            .couture-coat-stage {
+                height: 75vh;
+                width: 100%;
+                max-height: none;
+            }
+
+            .couture-coat-mover {
+                height: 100%;
+                max-height: none;
+            }
+
+            .couture-zoom-target {
+                max-height: 72vh;
+                max-width: 88vw;
+            }
+
+            .hotspot-sleeve {
+                top: 74%;
+                left: 82%;
+            }
+
+            .couture-stepper-bar {
+                position: absolute;
+                bottom: 12px;
+                left: 0;
+                width: 100%;
+                z-index: 10;
+            }
+
+            .couture-floating-focus {
+                top: 70px;
+                padding: 6px 14px;
+                gap: 6px;
+                max-width: 92vw;
+            }
+
+            .couture-floating-focus .focus-tag {
+                font-size: 9.5px;
+                letter-spacing: 1.5px;
+            }
+
+            .couture-floating-focus .focus-desc {
+                font-size: 10.5px;
+            }
+
+            .hotspot-tooltip {
+                display: none;
+            }
+        }
+
+        /* Testimonial & Section Spacing Fix (prevents sticky/previous section overlap) */
+        .flat-testimonial {
+            position: relative;
+            z-index: 2;
+            padding-top: 85px !important;
+            padding-bottom: 70px !important;
+            scroll-margin-top: 90px;
+            background-color: #FFFFFF;
+        }
+
+        .flat-brand-section {
+            position: relative;
+            z-index: 2;
+            padding-top: 40px !important;
+            padding-bottom: 60px !important;
+        }
